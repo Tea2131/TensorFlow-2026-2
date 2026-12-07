@@ -21,7 +21,7 @@ Riot Games는 개발자 포털을 통해 경기 데이터를 API(Application Pro
 TCI는 선행연구와 달리 지도학습으로 모델링하고, 비선형 패턴을 학습할 수 있는 모델을 함께 비교한다. 입력은 라인별로 중요한 행동 변수, 출력은 경기력으로 해석할 수 있는 결과값이며, 학습된 모델의 예측값 자체가 해당 시점의 TCI가 된다.
 
 $$
-TCI_{LANE}(\vec{x}, t;\theta) = f_\theta(\vec{x}_t, t), \quad LANE \in \{TOP,\ JUNGLE,\ MIDDLE,\ BOTTOM\}
+TCI_{LANE}(\vec{x}, t;\theta) = f_\theta(\vec{x}_t, t), \quad LANE \in \lbrace TOP,\ JUNGLE,\ MIDDLE,\ BOTTOM \rbrace
 $$
 
 ### 1.3 탐색적 데이터 분석(EDA)
@@ -150,7 +150,7 @@ $$
 최종 모델로는 네 라인 모두에서 평가 오차가 가장 작은 **LightGBM**을 선정하였다. LightGBM은 Gradient Boosting의 한 구현으로, 얕은 결정나무를 순차적으로 더해 가는 모델이다. m번째 나무 $h_m$은 이전까지의 예측 $F_{m-1}$이 남긴 잔차(MSE 손실의 음의 기울기)를 학습하고, 학습률 $\eta$를 곱해 더해진다.
 
 $$
-F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta\, h_m(\vec{x}), \qquad h_m \approx \arg\min_h \sum_i \left(y_i - F_{m-1}(\vec{x}_i) - h(\vec{x}_i)\right)^2
+F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta \cdot h_m(\vec{x}), \qquad h_m \approx \arg\min_h \sum_i \left(y_i - F_{m-1}(\vec{x}_i) - h(\vec{x}_i)\right)^2
 $$
 
 예를 들어 첫 번째 나무가 "CS 격차가 10 이상이면 +0.4, 아니면 −0.3"처럼 대략적인 예측을 하면, 두 번째 나무는 첫 번째 나무가 틀린 부분만 보고 "7분 이전이고 킬 격차가 1 이상이면 +0.3"처럼 초반 킬의 가치를 보정한다. 이렇게 앞선 나무들의 오답을 다음 나무가 조금씩 고쳐 나가며, 최종 예측은 모든 나무의 답을 더한 값이다. 본 연구에서는 학습률 0.05, 나무당 잎 노드 최대 63개로 1,000개의 나무를 학습하였다.
@@ -271,7 +271,7 @@ TCI는 "이 시점까지의 행동으로 보아 맞상대보다 얼마나 앞서
 
 ---
 
-## 소스코드 실행 방법
+## 부록. 소스코드 실행 방법
 
 ```bash
 pip install -r requirements.txt
