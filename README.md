@@ -8,7 +8,7 @@
 
 ### 1.1 분석 데이터
 
-Riot Games는 개발자 포털(https://developer.riotgames.com)을 통해 경기 데이터를 API(Application Programming Interface) 형태로 무료 제공한다. 본 연구는 Match-V5 API[[4]](https://developer.riotgames.com/apis#match-v5)의 경기 정보(match)와 타임라인(timeline)을 사용하며, 2025년 1월 8일부터 4월 7일까지 한국 서버(KR) 챌린저 티어 300명(2025년 4월 8일 기준)이 플레이한 53,279경기 중 20분 이상 진행된 38,075경기를 대상으로 한다. 데이터는 30경기씩 묶인 match/timeline 파일 1,075쌍(압축 해제 시 약 75GB)이며, 중복 경기는 없었다.
+Riot Games는 개발자 포털을 통해 경기 데이터를 API(Application Programming Interface) 형태로 무료 제공한다. 본 연구는 Match-V5 API의 경기 정보(match)와 타임라인(timeline)을 사용하며, 2025년 1월 8일부터 4월 7일까지 한국 서버(KR) 챌린저 티어 300명(2025년 4월 8일 기준)이 플레이한 53,279경기 중 20분 이상 진행된 38,075경기를 대상으로 한다. 데이터는 30경기씩 묶인 match/timeline 파일 1,075쌍(압축 해제 시 약 75GB)이며, 중복 경기는 없었다.
 
 타임라인은 1분 간격 프레임마다 각 참가자의 누적 골드·경험치·CS·피해량 등의 상태값과, 그 사이 발생한 킬·와드·포탑·오브젝트 이벤트를 담고 있다. 38,075경기 중 솔로랭크(queueId 420)가 아닌 641경기를 제외한 **37,434경기**를 최종 분석 대상으로 하였다. 포지션이 비정상적으로 배정된 경기는 없었다.
 
@@ -16,7 +16,7 @@ Riot Games는 개발자 포털(https://developer.riotgames.com)을 통해 경기
 
 ### 1.2 경기력 평가를 위한 기본 방향
 
-선행연구 [[2]](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003327764)는 동일한 데이터로 미드라이너의 경기력을 분 단위로 평가하였다. 이 연구는 14분과 종료 시점의 누적 격차로 미드라이너의 실력을 정의한 이전 연구[[3]](https://doi.org/10.7583/JKGS.2025.25.2.51)를 분 단위 타임라인으로 확장한 것으로, 13개 분 단위 피처를 분 단위 z-score로 정규화한 뒤 주성분분석(PCA)으로 하나의 지수(TCI)로 축약했고, 데스·솔로데스·받은 피해량·경험치·CS의 다섯 피처로 구성한 TCI가 미드라이너 간 골드 격차의 방향을 약 81% 정확도로 설명함을 보였다. 다만 비지도학습 기반의 선형 모델이라 비선형 패턴을 충분히 반영하지 못하고, 미드라이너에만 한정된다는 한계를 남겼다[[2]](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003327764). 본 연구는 이를 4개 라인(TOP, JUNGLE, MIDDLE, BOTTOM)으로 확장하여 라인별 타임라인 기여도 지수(TimeLine Contribution Index, 이하 TCI)를 설계한다. BOTTOM은 원거리 딜러(ADC)와 서포터(SPT)를 하나의 봇 듀오 단위로 묶어 다룬다.
+선행연구 [[2]](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003327764)는 동일한 데이터로 미드라이너의 경기력을 분 단위로 평가하였다. 이 연구는 13개 분 단위 피처를 분 단위 z-score로 정규화한 뒤 주성분분석(PCA)으로 하나의 지수(TCI)로 축약했고, 데스·솔로데스·받은 피해량·경험치·CS의 다섯 피처로 구성한 TCI가 미드라이너 간 골드 격차의 방향을 약 81% 정확도로 설명함을 보였다. 다만 비지도학습 기반의 선형 모델이라 비선형 패턴을 충분히 반영하지 못하고, 미드라이너에만 한정된다는 한계를 남겼다[[2]](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003327764). 본 연구는 이를 4개 라인(TOP, JUNGLE, MIDDLE, BOTTOM)으로 확장하여 라인별 타임라인 기여도 지수(TimeLine Contribution Index, 이하 TCI)를 설계한다. BOTTOM은 원거리 딜러(ADC)와 서포터(SPT)를 하나의 봇 듀오 단위로 묶어 다룬다.
 
 TCI는 선행연구와 달리 지도학습으로 모델링하고, 비선형 패턴을 학습할 수 있는 모델을 함께 비교한다. 입력은 라인별로 중요한 행동 변수, 출력은 경기력으로 해석할 수 있는 결과값이며, 학습된 모델의 예측값 자체가 해당 시점의 TCI가 된다.
 
@@ -147,7 +147,7 @@ $$
 
 비교 모델은 선형 기준 모델인 Ridge 회귀, 배깅 기반 결정나무 앙상블인 Random Forest, 부스팅 계열인 Histogram Gradient Boosting과 LightGBM, 그리고 은닉층 2개(128-64)의 다층 퍼셉트론(MLP)이다.
 
-최종 모델로는 네 라인 모두에서 평가 오차가 가장 작은 **LightGBM**[[5]](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)을 선정하였다. LightGBM은 Gradient Boosting의 한 구현으로, 얕은 결정나무를 순차적으로 더해 가는 모델이다. m번째 나무 $h_m$은 이전까지의 예측 $F_{m-1}$이 남긴 잔차(MSE 손실의 음의 기울기)를 학습하고, 학습률 $\eta$를 곱해 더해진다.
+최종 모델로는 네 라인 모두에서 평가 오차가 가장 작은 **LightGBM**을 선정하였다. LightGBM은 Gradient Boosting의 한 구현으로, 얕은 결정나무를 순차적으로 더해 가는 모델이다. m번째 나무 $h_m$은 이전까지의 예측 $F_{m-1}$이 남긴 잔차(MSE 손실의 음의 기울기)를 학습하고, 학습률 $\eta$를 곱해 더해진다.
 
 $$
 F_m(\vec{x}) = F_{m-1}(\vec{x}) + \eta\, h_m(\vec{x}), \qquad h_m \approx \arg\min_h \sum_i \left(y_i - F_{m-1}(\vec{x}_i) - h(\vec{x}_i)\right)^2
@@ -308,6 +308,3 @@ Windows에서 `python` 명령이 Microsoft Store로 연결되면 `py`로 바꾸�
 ## 참고문헌
 1. Riot Games, "Ranked Tiers, Divisions, and Queues", League of Legends Support, Accessed Dec 7th 2026, https://support.riotgames.com/en-us/league-of-legends/gameplay/ranked-tiers-divisions-and-queues
 2. 추형석, "리그 오브 레전드 미드라이너 실력 평가를 위한 타임라인 기반 기여도 지수 설계와 분석 연구", 한국게임학회 논문지, 제26권 제2호, pp.137-148, 2026. https://doi.org/10.7583/JKGS.2026.26.2.137
-3. 추형석, "주성분분석을 활용한 리그 오브 레전드 미드라이너 실력 평가 연구", 한국게임학회 논문지, 제25권 제2호, pp.51-60, 2025. https://doi.org/10.7583/JKGS.2025.25.2.51
-4. Riot Games, Riot Developer Portal – Match-V5 API, Accessed Dec 7th 2026, https://developer.riotgames.com/apis#match-v5
-5. Ke, G. et al., "LightGBM: A Highly Efficient Gradient Boosting Decision Tree", *Advances in Neural Information Processing Systems 30*, 2017. https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
