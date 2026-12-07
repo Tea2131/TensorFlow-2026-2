@@ -1,0 +1,7 @@
+numpy
+pandas
+scikit-learn>=1.3
+matplotlib
+joblib
+lightgbm
+py7zr>=0.21   # 7z 데이터를 풀지 않고 변환할 때 (convert_7z.py)
