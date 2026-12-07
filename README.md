@@ -271,7 +271,7 @@ TCI는 "이 시점까지의 행동으로 보아 맞상대보다 얼마나 앞서
 
 ---
 
-## 부록. 소스코드 실행 방법
+## 소스코드 실행 방법
 
 ```bash
 pip install -r requirements.txt
